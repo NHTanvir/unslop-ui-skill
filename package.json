@@ -1,0 +1,63 @@
+{
+  "name": "unslop-ui-skill",
+  "version": "0.1.0",
+  "description": "unslop-ui-skill is a TypeScript ESLint plugin and agent skill that catches AI-looking UI in React and Tailwind code.",
+  "keywords": [
+    "agent-skills",
+    "eslintplugin",
+    "claude-code",
+    "ai-agents",
+    "frontend",
+    "eslint",
+    "eslint-plugin",
+    "react",
+    "tailwindcss",
+    "jsx",
+    "ai-slop",
+    "anti-slop",
+    "accessibility",
+    "ui",
+    "skill-md",
+    "typescript"
+  ],
+  "homepage": "https://github.com/NHTanvir/unslop-ui-skill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NHTanvir/unslop-ui-skill.git"
+  },
+  "license": "MIT",
+  "author": "NHTanvir",
+  "type": "module",
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "bundle": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --legal-comments=inline --outfile=dist/index.js",
+    "docs": "node scripts/docs.ts",
+    "typecheck": "tsc",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "check": "npm run -s typecheck && npm run -s bundle && npm run -s docs && npm test"
+  },
+  "devDependencies": {
+    "@types/estree-jsx": "1.0.5",
+    "@types/node": "26.6.12",
+    "@typescript-eslint/parser": "8.75.0",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0 || ^10.0.0"
+  }
+}
